@@ -1,0 +1,45 @@
+id: glovebox
+name: Glovebox
+type: tool
+summary: Claude Code, Cursor and Codex call APIs with your keys without ever seeing them, and each key only goes to the one host you bound it to.
+url: https://github.com/codeswithroh/glovebox
+demo_url: https://glovebox-gray.vercel.app/app?demo
+pillars:
+  - credentials
+  - egress-control
+  - delegation
+  - audit
+stack:
+  - rust
+  - wasm
+  - typescript
+works_with:
+  - claude
+  - any-t3n-agent
+runtime: t3n
+t3n_features:
+  - tenant-contract
+  - sealed-maps
+  - egress-grant
+  - delegation
+  - agent-credits
+  - t3n-sdk
+license: Apache-2.0
+badge: none
+maintainers:
+  - "@codeswithroh"
+business_function: others
+pain: Coding agents read .env files, so API keys end up in model context, logs and transcripts, and one injected instruction can send them anywhere.
+protects: The key value never reaches the agent. It's only sent to its bound host, echoes in responses are redacted, and every call or refusal is logged per agent.
+flow:
+  source: The developer seals a key into their own T3N tenant contract from the CLI or the dashboard
+  enclave: The contract checks method, path, headers and the daily limit, adds the key and calls the bound host
+  agent: Gets the API response with any copy of the key redacted
+provider:
+  name: Rohit Purkait
+  website: https://glovebox-gray.vercel.app
+contract:
+  wit_world: glovebox
+  version: 0.1.3
+  wasm_sha256: 7d7ac6949c6c9e55354dffb7c4ed9f4eed6804fae07e264cf84fdbee5d71bdc1
+added: 2026-12-16
